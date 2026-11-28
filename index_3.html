@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Canada Hot-Dog · Ibn Sino — menyu va yetkazib berish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Alfa+Slab+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf3;--card:#ffffff;--card2:#fff1e2;--line:#f3e1cf;--red:#d6262d;--yel:#f0901f;--ink:#3a1410;--muted:#8a6f64}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{width:min(900px,100% - 28px);margin:0 auto}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);box-shadow:0 2px 14px rgba(214,38,45,.08);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:10px;height:60px}
+.logo{white-space:nowrap;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;text-transform:uppercase;line-height:1}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.flag{display:flex;align-items:center;gap:3px}.flag i{width:9px;height:7px;background:var(--red)}.flag span{font-size:9px;color:var(--red)}
+.logo small{font-family:Nunito;font-size:8px;letter-spacing:3px;color:var(--red);font-weight:900;margin:1px 0}
+.hd{font-family:"Alfa Slab One",Georgia,serif;font-size:21px;background:linear-gradient(180deg,#ffb63a,#e8731c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #8a1d14;letter-spacing:.5px}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);font-weight:900;font-size:12px;padding:7px 10px}
+.lang button.on{background:var(--red);color:#fff}
+.cartb{white-space:nowrap;border:0;background:var(--red);color:#fff;font-weight:900;border-radius:10px;padding:8px 12px}
+.hero{position:relative;overflow:hidden;padding:36px 0 30px;background:
+ radial-gradient(420px 240px at 95% 10%,rgba(240,144,31,.22),transparent 70%),
+ radial-gradient(360px 200px at 0% 100%,rgba(214,38,45,.10),transparent 70%),#fff;border-bottom:1px solid var(--line)}
+.hero h1{color:var(--red);font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(46px,13vw,92px);line-height:.92;letter-spacing:-1px}
+.hero h1 em{font-style:normal;display:block;font-family:"Alfa Slab One",Georgia,serif;font-weight:400;letter-spacing:0;background:linear-gradient(180deg,#ffb63a,#e8731c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #8a1d14}
+.hero p{margin-top:14px;color:var(--muted);font-weight:700;max-width:440px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px}
+.badge:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.big{display:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:18px 0 10px;scrollbar-width:none;position:sticky;top:60px;background:var(--bg);z-index:20}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:var(--card2);border-radius:10px;padding:10px 16px;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.tabs button.on{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 0 20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{box-shadow:0 4px 14px rgba(138,29,20,.06);background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;gap:14px;padding:12px;align-items:center}
+.pic{flex:none;width:86px;height:86px;border-radius:14px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#fff3d6,#ffd9a0);position:relative}
+.pic .tag{position:absolute;top:-6px;left:-6px;background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:8px;text-transform:uppercase}
+.cb{flex:1;min-width:0;display:flex;flex-direction:column}
+.cb h3{color:var(--ink);font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.3px}
+.cb p{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.price{font-weight:900;color:var(--red);font-size:16px}
+.add{border:0;width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;font-size:22px;font-weight:900}
+.qty{display:flex;align-items:center;gap:6px;background:var(--card2);border-radius:12px;padding:3px}
+.qty button{border:0;width:30px;height:30px;border-radius:9px;background:var(--red);color:#fff;font-weight:900}
+.qty span{min-width:14px;text-align:center;font-weight:900}
+.halal{color:#fff;background:linear-gradient(90deg,var(--red),#a3181d);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center;margin-top:10px;font-family:Oswald,"Arial Narrow",sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.5px}
+.halal span{font-size:28px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 30px}
+@media(max-width:620px){.info{grid-template-columns:1fr}}
+.inf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.inf small{color:var(--muted);font-weight:700}
+.inf b{display:block;margin-top:2px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 100px}
+.float{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;display:none}
+.float button{width:100%;border:0;background:var(--red);color:#fff;border-radius:14px;padding:15px 18px;font-weight:900;font-size:16px;display:flex;justify-content:space-between;box-shadow:0 8px 24px rgba(214,38,45,.35)}
+body.has .float{display:block}
+.veil{position:fixed;inset:0;background:rgba(58,20,16,.45);z-index:50;opacity:0;pointer-events:none;transition:.2s}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--card);border-radius:22px 22px 0 0;max-height:90vh;overflow:auto;padding:18px;transform:translateY(105%);transition:.28s;max-width:560px;margin:0 auto;border-top:1px solid var(--line)}
+body.open .veil{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh h2{color:var(--red);font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:26px}
+.x{border:0;width:34px;height:34px;border-radius:10px;background:var(--card2);color:var(--ink);font-weight:900}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .e{font-size:26px}.line .n{flex:1;font-weight:800;font-size:14px}.line .n small{display:block;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:12px 0}
+.tot span:last-child{color:var(--red)}
+.fld{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:13px;font:700 15px Nunito;margin-top:8px;outline:none}
+.fld:focus{border-color:var(--red)}
+.seg{display:flex;gap:8px;margin-top:8px}
+.seg label{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px;text-align:center;font-weight:900;cursor:pointer}
+.seg input{display:none}.seg label:has(input:checked){border-color:var(--red);color:var(--red)}
+.send{width:100%;border:0;background:var(--red);color:#fff;border-radius:14px;padding:15px;font-weight:900;font-size:16px;margin-top:12px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:26px 0;font-weight:700}
+.ok{position:fixed;inset:0;z-index:60;background:rgba(58,20,16,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.ok.show{display:flex}
+.ok>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center;max-width:340px}
+.ok b{display:block;font-size:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <div class="logo"><div class="flag"><i></i><span>🍁</span><i></i></div><small>CANADA</small><span class="hd">Hot-Dog</span></div>
+  <div class="lang"><button data-l="uz">UZ</button><button data-l="ru">RU</button></div>
+  <button class="cartb" id="cb">🛒 <span id="cnt">0</span></button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-t="h1"></h1>
+  <p data-t="lead"></p>
+  <div class="badges"><span class="badge">🕐 24/7</span><span class="badge" data-t="b2"></span><span class="badge">✅ Halol</span></div>
+</div><div class="big">🌭</div></div>
+
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <div class="halal"><span>🤝</span><div>Halollik foydadan ustun!</div></div>
+  <div class="info" style="margin-top:12px">
+    <a class="inf" href="tel:+998888000802"><small data-t="i1"></small><b>+998 88 800 08 02</b></a>
+    <div class="inf"><small data-t="i2"></small><b data-t="addr"></b></div>
+    <a class="inf" href="https://instagram.com/canada.ibnsino" target="_blank" rel="noopener"><small>Instagram</small><b>@canada.ibnsino</b></a>
+  </div>
+</div>
+<footer>© 2026 Canada Hot-Dog · Ibn Sino</footer>
+
+<div class="float"><button id="fb"><span data-t="cart"></span><span id="fs"></span></button></div>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="dr">
+  <div class="dh"><h2 data-t="cart"></h2><button class="x" id="cl">✕</button></div>
+  <div id="lines"></div>
+  <div id="co">
+    <div class="tot"><span data-t="total"></span><span id="sum"></span></div>
+    <input class="fld" id="nm" data-ph="ph_n">
+    <input class="fld" id="ph" type="tel" value="+998 ">
+    <div class="seg"><label><input type="radio" name="d" value="p" checked><span data-t="pick"></span></label><label><input type="radio" name="d" value="d"><span data-t="del"></span></label></div>
+    <input class="fld" id="ad" data-ph="ph_a" hidden>
+    <button class="send" id="go" data-t="send"></button>
+    <p class="note" data-t="demo"></p>
+  </div>
+</aside>
+<div class="ok" id="ok"><div><div style="font-size:50px">✅</div><b data-t="ok_t"></b><p data-t="ok_d" style="color:#7a6a62"></p><button class="send" id="okb">OK</button></div></div>
+
+<script>
+(function(){
+var T={
+uz:{h1:"Eng mazali|fastfud",lead:"Menyuni ko'ring, savatga qo'shing — buyurtma to'g'ridan-to'g'ri bizga Telegramda keladi.",b2:"🚗 Yetkazib berish bor",all:"Hammasi",c:{hd:"Hot-dog",bg:"Burger",lv:"Lavash",dr:"Ichimliklar"},cart:"Savat",total:"Jami",ph_n:"Ismingiz",ph_a:"Yetkazib berish manzili",pick:"Olib ketish",del:"Yetkazish",send:"Buyurtma berish",demo:"Demo: haqiqiy versiyada buyurtma avtomatik Telegramga keladi.",empty:"Savat bo'sh 🌭",i1:"Telefon",i2:"Manzil",addr:"TTZ 1-mavze, 21a",ok_t:"Buyurtma qabul qilindi!",ok_d:"Tez orada siz bilan bog'lanamiz.",hit:"Xit",sum:"so'm"},
+ru:{h1:"Самый вкусный|фастфуд",lead:"Смотрите меню, добавляйте в корзину — заказ сразу приходит нам в Telegram.",b2:"🚗 Есть доставка",all:"Всё",c:{hd:"Хот-доги",bg:"Бургеры",lv:"Лаваш",dr:"Напитки"},cart:"Корзина",total:"Итого",ph_n:"Ваше имя",ph_a:"Адрес доставки",pick:"Самовывоз",del:"Доставка",send:"Оформить заказ",demo:"Демо: в рабочей версии заказ автоматически приходит в Telegram.",empty:"Корзина пуста 🌭",i1:"Телефон",i2:"Адрес",addr:"ТТЗ 1-й ж/м, 21а",ok_t:"Заказ принят!",ok_d:"Скоро с вами свяжемся.",hit:"Хит",sum:"сум"}};
+var M=[
+{id:1,c:"hd",e:"🌭",p:22000,h:1,n:{uz:"Hot-dog Classic",ru:"Хот-дог классический"},d:{uz:"Sosiska, sous, sabzavotlar",ru:"Сосиска, соус, овощи"}},
+{id:2,c:"hd",e:"🌭",p:30000,n:{uz:"Hot-dog Go'shtli",ru:"Хот-дог мясной"},d:{uz:"Ikki xil go'sht, pishloq",ru:"Два вида мяса, сыр"}},
+{id:3,c:"hd",e:"🔥",p:35000,h:1,n:{uz:"Mangal hot-dog",ru:"Мангал хот-дог"},d:{uz:"Mangalda pishirilgan go'sht",ru:"Мясо с мангала"}},
+{id:4,c:"hd",e:"🌭",p:28000,n:{uz:"Qazili hot-dog",ru:"Хот-дог с казы"},d:{uz:"Qazi, sous, ko'katlar",ru:"Казы, соус, зелень"}},
+{id:5,c:"bg",e:"🍔",p:25000,n:{uz:"Burger",ru:"Бургер"},d:{uz:"Kotlet, sabzavot, sous",ru:"Котлета, овощи, соус"}},
+{id:6,c:"bg",e:"🧀",p:30000,h:1,n:{uz:"Chizburger",ru:"Чизбургер"},d:{uz:"Pishloq bilan",ru:"С сыром"}},
+{id:7,c:"bg",e:"🍔",p:40000,n:{uz:"Mangal burger",ru:"Мангал бургер"},d:{uz:"Katta, ikki kotletli",ru:"Большой, две котлеты"}},
+{id:8,c:"lv",e:"🌯",p:30000,n:{uz:"Lavash",ru:"Лаваш"},d:{uz:"Go'sht, sabzavot, sous",ru:"Мясо, овощи, соус"}},
+{id:9,c:"dr",e:"🥤",p:8000,n:{uz:"Pepsi 0.5",ru:"Pepsi 0,5"},d:{uz:"Sovuq",ru:"Холодная"}},
+{id:10,c:"dr",e:"🍹",p:12000,n:{uz:"Sharbat",ru:"Сок"},d:{uz:"Turli ta'mlar",ru:"Разные вкусы"}}];
+var L="uz",cat="all",cart={},$=function(s){return document.querySelector(s)};
+function t(k){return T[L][k]}function f(n){return n.toLocaleString("ru-RU").replace(/,/g," ")+" "+t("sum")}
+function items(){return M.filter(function(i){return cart[i.id]})}
+function tot(){return items().reduce(function(s,i){return s+i.p*cart[i.id]},0)}
+function ctrl(i){var q=cart[i.id]||0;return q?'<div class="qty"><button data-m="'+i.id+'">−</button><span>'+q+'</span><button data-p="'+i.id+'">+</button></div>':'<button class="add" data-p="'+i.id+'">+</button>'}
+function bind(r){r.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){cart[b.dataset.p]=(cart[b.dataset.p]||0)+1;render()}});r.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){if(!--cart[b.dataset.m])delete cart[b.dataset.m];render()}})}
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll("[data-t]").forEach(function(e){var v=t(e.dataset.t);if(e.dataset.t==="h1"){var a=v.split("|");e.innerHTML=a[0]+"<em>"+a[1]+"</em>"}else e.textContent=v});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+ document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===L)});
+ $("#tabs").innerHTML=["all","hd","bg","lv","dr"].map(function(k){return '<button data-c="'+k+'"'+(k===cat?' class="on"':'')+'>'+(k==="all"?t("all"):t("c")[k])+'</button>'}).join("");
+ $("#tabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){cat=b.dataset.c;render()}});
+ $("#grid").innerHTML=M.filter(function(i){return cat==="all"||i.c===cat}).map(function(i){return '<div class="card"><div class="pic">'+(i.h?'<span class="tag">'+t("hit")+'</span>':'')+i.e+'</div><div class="cb"><h3>'+i.n[L]+'</h3><p>'+i.d[L]+'</p><div class="row"><span class="price">'+f(i.p)+'</span>'+ctrl(i)+'</div></div></div>'}).join("");
+ bind($("#grid"));
+ var n=items().reduce(function(s,i){return s+cart[i.id]},0);
+ $("#cnt").textContent=n;document.body.classList.toggle("has",n>0);$("#fs").textContent=n?f(tot()):"";
+ $("#lines").innerHTML=n?items().map(function(i){return '<div class="line"><span class="e">'+i.e+'</span><div class="n">'+i.n[L]+'<small>'+f(i.p)+'</small></div><div class="qty"><button data-m="'+i.id+'">−</button><span>'+cart[i.id]+'</span><button data-p="'+i.id+'">+</button></div></div>'}).join(""):'<div class="empty">'+t("empty")+'</div>';
+ $("#co").hidden=!n;$("#sum").textContent=f(tot());bind($("#lines"));
+}
+function op(){document.body.classList.add("open")}function cl(){document.body.classList.remove("open")}
+$("#cb").onclick=op;$("#fb").onclick=op;$("#cl").onclick=cl;$("#veil").onclick=cl;
+document.querySelectorAll('input[name=d]').forEach(function(r){r.onchange=function(){$("#ad").hidden=!(r.value==="d"&&r.checked)}});
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;render()}});
+$("#go").onclick=function(){if(!$("#nm").value.trim()||$("#ph").value.replace(/\D/g,"").length<9){$("#nm").focus();return}cl();cart={};render();$("#ok").classList.add("show")};
+$("#okb").onclick=function(){$("#ok").classList.remove("show")};
+render();
+})();
+</script>
+</body>
+</html>
